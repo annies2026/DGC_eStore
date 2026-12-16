@@ -19,7 +19,8 @@ function readDgcCatalog(key) {
 
 function createParticles() {
   const container = document.getElementById('particles');
-  const particleCount = 0;
+  if(!container || container.childElementCount || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const particleCount = window.matchMedia("(max-width: 650px)").matches ? 5 : 9;
   
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement('div');
@@ -239,6 +240,8 @@ const sliderData = raw
 const slides = document.getElementById("slides");
 const dots = document.getElementById("dots");
 let idx = 0;
+let dgcSliderVisible=true;
+if(window.IntersectionObserver){const el=document.getElementById("mainSlider");if(el)new IntersectionObserver(([e])=>{dgcSliderVisible=e.isIntersecting;}).observe(el);}
 
 function initSlider() {
   if (sliderData.length === 0) return;
@@ -263,7 +266,7 @@ function initSlider() {
   });
   
   setInterval(() => {
-    if (sliderData.length < 2 || document.hidden || document.querySelector('dialog[open]')) return;
+    if (sliderData.length < 2 || document.hidden || document.body.dataset.motion==='off' || document.querySelector('dialog[open]') || !dgcSliderVisible) return;
     idx = (idx + 1) % sliderData.length;
     goSlide(idx);
   }, 4000);
@@ -285,6 +288,7 @@ if (document.readyState === 'loading') {
 
 /* COUNTDOWN */
 setInterval(() => {
+  if(document.hidden || !dgcSliderVisible) return;
   document.querySelectorAll(".countdown").forEach(c => {
     const end = new Date(c.dataset.end.replace(" ", "T"));
     const diff = end - new Date();

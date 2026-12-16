@@ -36,8 +36,24 @@ ft.addEventListener('touchmove',()=>{featureManualUntil=performance.now()+1400;}
 ft.addEventListener('touchend',()=>{featureManualUntil=performance.now()+1400;},{passive:true});
 ft.addEventListener('mouseenter',()=>featureHover=true);ft.addEventListener('mouseleave',()=>featureHover=false);ft.addEventListener('focusin',()=>featureHover=true);ft.addEventListener('focusout',e=>{if(!ft.contains(e.relatedTarget))featureHover=false});
 let featureResetWait=0;
-function featureFrame(t){const dt=Math.min(t-(lastFeatureFrame||t),50);lastFeatureFrame=t;const max=ft.scrollWidth-ft.clientWidth;if(motion&&!featurePaused&&!featureHover&&!featureGesture&&t>=featureManualUntil&&!document.hidden&&!document.querySelector('dialog[open]')&&max>1){if(ft.scrollLeft>=max-1){featureResetWait+=dt;if(featureResetWait>1800){ft.scrollLeft=0;featureX=0;featureResetWait=0;}}else{featureResetWait=0;if(Math.abs(featureX-ft.scrollLeft)>3)featureX=ft.scrollLeft;featureX+=dt*.035;ft.scrollLeft=featureX;}}else featureX=ft.scrollLeft;setTimeout(()=>requestAnimationFrame(featureFrame),32);}
+let dgcFeatureVisible=true;
+if(window.IntersectionObserver)new IntersectionObserver(([e])=>{dgcFeatureVisible=e.isIntersecting;}).observe(ft);
+function featureFrame(t){
+ const active=motion&&dgcFeatureVisible&&!featurePaused&&!featureHover&&!featureGesture&&t>=featureManualUntil&&!document.hidden&&!document.querySelector('dialog[open]');
+ if(!active){lastFeatureFrame=0;setTimeout(()=>requestAnimationFrame(featureFrame),180);return;}
+ const dt=Math.min(t-(lastFeatureFrame||t),50); const first=!lastFeatureFrame; lastFeatureFrame=t;
+ const max=ft.scrollWidth-ft.clientWidth; if(max>1){const current=ft.scrollLeft;
+ if(first||Math.abs(featureX-current)>3)featureX=current;
+ if(current>=max-1){featureResetWait+=dt;if(featureResetWait>1800){ft.scrollLeft=0;featureX=0;featureResetWait=0;}}
+ else{featureResetWait=0;featureX+=dt*.035;ft.scrollLeft=featureX;}}
+ requestAnimationFrame(featureFrame);
+}
 requestAnimationFrame(featureFrame);
+function dgcVisibilitySync(){document.body.classList.toggle('dgc-page-paused',document.hidden||!!document.querySelector('dialog[open]'));}
+document.addEventListener('visibilitychange',dgcVisibilitySync);
+if(window.MutationObserver){const observer=new MutationObserver(dgcVisibilitySync);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});}
+if(window.IntersectionObserver){const foot=document.querySelector('.dgc-footer');if(foot)new IntersectionObserver(([e])=>document.body.classList.toggle('dgc-footer-offscreen',!e.isIntersecting)).observe(foot);}
+
 // PAYMENT QR EDITOR: replace each filename with your official PNG filename, image URL or data:image/png;base64,... .
 // If an official file is missing, a clearly marked non-payment DEMO QR is displayed and downloadable.
 const paymentQRFiles={"GCash":"assets/83b04ac9ccd935e27ca0a003.png","Maya":"assets/54daeb82f53e02e4e06ef699.png","GoTyme":"assets/bf1bc13dd64551820edeeea7.png","BPI":"assets/3a4241f9b35fed67dad4de66.png","MariBank":"assets/467b0f2d16f1fd0a8423045f.png","PayPal":"assets/3620bd5691a4c32d5ded9da9.png"};

@@ -1,0 +1,1 @@
+Classic DGC teal and gold restored on the storefront header, footer, banner and product cards. Both marble images, calendar, tools, order features and Firebase setup retained. Glass is a translucent tint rather than live blur. Optional particles use 5 mobile / 9 desktop elements; offscreen carousel and slider work is paused. The store is not deployed by this update.
