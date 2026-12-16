@@ -1,0 +1,1 @@
+if(document.fonts&&document.fonts.load){document.fonts.load('900 16px \"Font Awesome 6 Free\"').then(function(f){if(f.length)document.documentElement.classList.add('dgc-fa-ready')}).catch(function(){});}

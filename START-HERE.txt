@@ -1,0 +1,49 @@
+DGC eStore • MARBLE / AUTHORIZED ACCESS BUILD
+Source: DGC-eStore-Customer-Final-Trophy-Last (1).html
+
+1. EXTRACT THE WHOLE ZIP. Open public/index.html for the customer preview. Keep public/assets, public/js and the music files beside it. A local web server or HTTPS is recommended for all browser features; for an offline preview in Windows, if Python is installed, open Terminal in public and run: python -m http.server 8000 ; visit http://localhost:8000/ . Do not publish your private server files.
+2. Only upload the contents of public/ to your existing Cloudflare website. Alternatively use Firebase Hosting. The included firebase.json points to public/. Never publish functions/, firestore.rules, this guide, private keys, or the owner grant script. Keep the existing live site until staging is tested.
+3. New theme: actual portrait and landscape marble artwork selected by responsive CSS. Black/teal/gold surfaces; original catalog, artwork, existing prices, calculator, basket, QR files and music retained. 216 product groups / 865 packages, including 142 previously quote-only packages. This is the exact latest attachment's catalog, not the larger older ZIP. Original MP3 and replacement notification sound are included. Existing public price data is not live until cloud configured. Some original external logos/fonts require internet. Do not assume uploaded QR recipients have been verified.
+4. Guest browsing, cart and recent drafts are local to browser/origin; no visible sign-in required. Clearing site data, private browsing, changing browsers/origin, or shared-device use affects local history. Existing drafts are kept under the original storage key. Drafts created with Copy/Download remain local. To create a server record, select Submit order request and explicitly confirm. No payment is taken by this site. For quotes, contact DGC manually. In offline mode, use the existing export/Messenger process.
+5. Tiny person-lock icon at footer links to authorized.html. The URL itself is not private, only authenticated and MFA-verified backend operations are private. Admin can edit prices, review latest 100 submitted orders, update statuses and download the same receipt layout. Server recomputes totals from catalog and overrides. All client Firestore reads/writes denied. Only callable functions access private records. Customer wallet account sign-in is available after setup; no actual wallet balances, funding, refunds or payments are implemented. Do not collect funds through this wallet page.
+
+FIREBASE SETUP (OWNER ONLY)
+Use a dedicated Firebase project for this store if the existing project also has other apps. Deploying the provided deny-all rules to a shared project would block other client Firestore apps. Do not overwrite existing rules without review. Use your approved DGC account to access the Firebase console. This package has NOT connected to your project and has NO credentials.
+A. In https://console.firebase.google.com/ choose the dedicated project. Add a Web app. Copy the public web app config into public/firebase-config.js (apiKey, authDomain, projectId, appId; other fields may be added). Web config is public; never paste an Admin SDK service account key or your login password into JS.
+B. In Authentication > Sign-in method enable Google, Email/Password if desired, and Anonymous (for guest submission). In Authentication > Settings > Authorized domains add your actual deployed host (e.g. dgcorder.officialportalstore.workers.dev) and your Firebase Hosting domain if using Hosting. For local testing add localhost if needed. Sign-in via Google popup is recommended; an existing Firebase user may need to link providers in Firebase, not make a duplicate UID.
+C. Upgrade Authentication to Identity Platform for TOTP MFA. Create/verify the owner's email or sign in once via Google on wallet.html after deployment so that the existing user is present in Auth > Users. Copy the exact approved UID from Firebase Console. Do not give the owner claim to a customer account.
+D. Create Firestore database in production mode. Choose a suitable region. App Check > register your Web app with reCAPTCHA Enterprise score-based key. Allow the actual domain, copy its public site key into recaptchaEnterpriseSiteKey in public/firebase-config.js. Cloud Functions enforce valid App Check tokens. Do not use production debug tokens. Monitor App Check before enforcing it for unrelated Firebase services; existing apps may be affected. Identity Platform / App Check / Functions and Firestore can incur costs; enable billing, budgets and monitoring where required.
+E. Install Node.js 22, Firebase CLI and Google Cloud CLI on your computer. From this project root:
+   npm install -g firebase-tools
+   firebase login
+   firebase use --add
+   cd functions
+   npm install
+   gcloud auth application-default login
+   node enable-totp.cjs YOUR_PROJECT_ID
+   node grant-owner.cjs YOUR_PROJECT_ID YOUR_APPROVED_OWNER_UID
+   cd ..
+   firebase deploy --only functions,firestore:rules --project YOUR_PROJECT_ID
+   (If Firebase Hosting: firebase deploy --only hosting --project YOUR_PROJECT_ID)
+   If keeping Cloudflare: deploy ONLY public/ contents there. The browser uses Firebase callable Functions for the backend. Review generated deployment settings and costs before production. The two setup scripts need an IAM-authorized Google account via local Application Default Credentials. If IAM denies them, use your project owner/admin account; do not grant broad permissions to a web client. Do not distribute your credentials.
+F. Open deployed authorized.html. Sign in with the approved owner. Enroll TOTP with Google Authenticator: choose Add account > Enter setup key > time-based; enter the displayed secret privately, then enter the six-digit code. Sign out and sign in again, including OTP. Owner claim and real MFA token are both checked server-side; a non-owner or non-MFA session cannot call admin endpoints. Owner session expires after 1 hour; sign out and sign back in. Do not share OTP, password or enrollment secret. Google sign-in is not the same thing as a Google Authenticator OTP.
+G. Test in a staging project: non-owner access denied, owner without OTP denied, owner with OTP allowed; change a sample price and reload customer page; submit a test request with a guest session, verify admin sees exact ID and canonical total, verify duplicate submission returns original, try wrong price and verify rejection; test PNG download, checkout and mobile. Restore the test price and delete test records in Firebase console. Test actual QR recipients separately. The backend code has not been executed against a real project, so do not treat it as production security certification.
+H. To revoke owner access remove admin claim using server Admin SDK, revoke refresh tokens, and disable compromised accounts if necessary. Keep recovery access to Firebase Console protected with your own Google 2-step verification. Review logs and dgcAudit; budget alerts are notifications, not hard spending caps. Rate limits and App Check reduce abuse but cannot eliminate it. Back up Firestore, rotate secrets if compromised, monitor IAM/Cloudflare account access and use staging for future changes. Do not place supplier costs or credentials in public catalog data. Customer-side markup and prices can be viewed/altered locally; canonical server totals prevent submitted-price manipulation. Screenshot watermark and Ctrl+U blocking are deterrents only, never security guarantees.
+
+REFERENCE: Firebase official docs
+https://firebase.google.com/docs/auth/web/totp-mfa
+https://firebase.google.com/docs/auth/admin/custom-claims
+https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider
+https://firebase.google.com/docs/app-check/cloud-functions
+https://firebase.google.com/docs/rules/rules-and-auth
+
+
+SOCIAL LINK PREVIEW
+Deploy the complete public/ folder, including assets/dgc-social-preview-v1.jpg.
+Expected public image URL: https://dgcorder.officialportalstore.workers.dev/assets/dgc-social-preview-v1.jpg
+If the production hostname changes, update og:url, og:image, og:image:secure_url and twitter:image in public/index.html.
+After deployment, confirm that the image URL opens without login and use https://developers.facebook.com/tools/debug/ to scrape the homepage again. Facebook/Messenger may retain cached previews.
+
+CUSTOMER TOOLS HUB (December 16, 2026)
+The header calculator icon now opens a read-only categorized Tools Hub. The original nine calculator functions are unchanged. The global search also locates guides, calculators, and events. Guide images are actual screenshots of this build in a simulated browser with annotations; they load only when a guide is opened.
+Official MLBB event and skin records are in public/js/tools-events.js, loaded only when the calendar or skin watchlist is opened. The file is a dated snapshot, not a live MLBB API. Each official record links to its publisher announcement. The 2027 watchlist intentionally does not invent unreleased skins. To update, edit or replace the events file after checking official announcements. The planned DGC campaigns are not active promotions; owner approval, margin check, and latest event-calendar check are required before promotion. No change to prices, cart, Firebase configuration, or backend permissions was made in this Tools update.

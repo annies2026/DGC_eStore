@@ -1,0 +1,12 @@
+DGC eStore — COMPLETE FINAL WEBSITE (16 December 2026)
+
+This is the complete White Calendar website with the latest Right Header patch already applied. No separate patches are needed.
+
+1. Extract the entire ZIP. Open DGC-Marble-Secure/public/index.html.
+2. For Cloudflare upload only the CONTENTS of public/ (all files and subfolders together).
+3. Keep functions/, firestore.rules and Firebase setup files private. Read START-HERE.txt before configuring Firebase. No live Firebase project is configured in this backup. Do not overwrite existing production Firebase rules without reviewing them.
+4. For full browser functionality use HTTPS hosting or a local web server (see START-HERE.txt).
+
+Included: original marble backgrounds, black/teal/gold website, original catalog and checkout, music, social link preview, Tools Hub, how-to guides, calculators, unified 2027 calendar, compact square calendar exports and latest header (logo left, month/year right, PROMO & EVENT CALENDAR underneath on right).
+
+Event schedules are snapshots, not live sync. Proposed promotions are not active offers. The esports trophy artwork remains a placeholder; the community link opens the separate esports site.

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>DGC eStore</title>
+<!-- Social share preview: original DGC eStore trident artwork -->
+<meta name="description" content="DGC eStore — Style Your Game. Legit. Affordable. Shop gaming top-ups, skins, premium subscriptions and more."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="DGC eStore"/>
+<meta property="og:title" content="DGC eStore"/>
+<meta property="og:description" content="Style Your Game. Legit. Affordable."/>
+<meta property="og:url" content="https://dgcorder.officialportalstore.workers.dev/"/>
+<meta property="og:image" content="https://dgcorder.officialportalstore.workers.dev/assets/dgc-social-preview-v1.jpg"/>
+<meta property="og:image:secure_url" content="https://dgcorder.officialportalstore.workers.dev/assets/dgc-social-preview-v1.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DGC eStore metallic teal trident logo on a black background"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="DGC eStore"/>
+<meta name="twitter:description" content="Style Your Game. Legit. Affordable."/>
+<meta name="twitter:image" content="https://dgcorder.officialportalstore.workers.dev/assets/dgc-social-preview-v1.jpg"/>
+
+<!-- FAVICON -->
+<link href="assets/4312e76066113b2eb6d02b90.ico" rel="icon" sizes="64x64" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="store.css"><link rel="stylesheet" href="tools.css"/></head>
+<body data-game="home">
+<!-- AUDIO FILES -->
+<div aria-hidden="true" id="seasonLayer"></div><audio id="bgMusic" loop="" preload="none" src="chill.mp3"></audio>
+<audio id="notifSound" src="notification.mp3"></audio>
+<!-- PARTICLE BACKGROUND -->
+<div class="particles" id="particles"></div>
+<!-- LOADING SCREEN -->
+<iframe id="pageLoader" srcdoc="&lt;html&gt;&lt;body style=&quot;margin:0;display:grid;place-items:center;height:100vh;background:#0a4a51&quot;&gt;&lt;img style=&quot;width:min(72vw,340px);height:auto;filter:drop-shadow(0 0 14px #d4af37aa)&quot; src=&quot;assets/f0c557beba42662acd8c3ebd.webp&quot; alt=&quot;DGC eStore&quot;&gt;&lt;/body&gt;&lt;/html&gt;" style="position:fixed; inset:0; width:100%; height:100%; border:none; z-index:100000; background:var(--teal-deep);">
+</iframe>
+<!-- SCROLL TO TOP BUTTON -->
+<div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">
+<i class="fas fa-chevron-up"></i>
+</div>
+<!-- SEARCH MODAL -->
+<div class="search-modal" id="searchModal">
+<div class="search-modal-box">
+<div class="search-modal-header">
+<i class="fas fa-search"></i>
+<input autocomplete="off" class="search-modal-input" id="searchModalInput" placeholder="Search games, tools, how to..." type="text"/>
+<div class="search-close" onclick="toggleSearchModal()">
+<i class="fas fa-times"></i>
+</div>
+</div>
+<div class="search-results" id="searchResults">
+<div class="games-grid" id="searchResultsGrid"></div>
+</div>
+</div>
+</div>
+<div class="dg-overlay" id="overlay"></div>
+<!-- GUEST SIDE PANEL - Sign Up Benefits -->
+<div class="dg-panel" id="panel"><div class="dg-close" id="closePanel"><i class="fas fa-times"></i></div><h3>DGC eStore</h3><ul class="dg-perks"><li><a class="signin" href="#home" onclick="document.getElementById('closePanel').click()"><i class="fas fa-home"></i> Home</a></li><li><a class="signin" href="#gameGrid" onclick="document.getElementById('closePanel').click();setCat('All',true)"><i class="fas fa-store"></i> Shop</a></li><li><button class="signup" onclick="document.getElementById('closePanel').click();openBasket()" type="button">MY ORDER BASKET</button></li><li><button class="signup" onclick="document.getElementById('closePanel').click();openCustomerTools()" type="button">MLBB Calculators</button></li></ul><a class="signup" href="https://m.me/dgcestore" rel="noopener" target="_blank">Chat us to order</a><a class="signin" href="https://www.messenger.com/channel/dgcestore" rel="noopener" target="_blank">Join our channel</a></div>
+<header class="dg-header">
+<div class="dg-header-inner">
+<div class="dg-left">
+<!-- Hamburger Menu - Opens Guest Benefits Panel -->
+<div class="hamburger-menu" id="hamburgerBtn" title="Menu">
+<i class="fas fa-bars"><svg aria-hidden="true" class="dgc-inline-icon" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></i>
+</div>
+<!-- Brand -->
+<a class="dg-brand" href="#home">
+<div class="dg-logo"><img alt="DGC Logo" onerror="this.onerror=null;this.src='dgcestorelogo.gif'" src="assets/e8ca67ceb9a0e972b8133c45.webp"/></div>
+<div class="dg-motto">Style Your Game. Legit. Affordable.</div>
+</a>
+</div>
+
+<div class="dg-right">
+<!-- Sequence: Search, Gift (Rewards), Sign Up Button, Music Toggle, Guest Tools -->
+<!-- Search Icon - Opens Search Modal -->
+<div class="dg-icon search-trigger" id="searchBtn" title="Search Games">
+<i class="fas fa-search"><svg aria-hidden="true" class="dgc-inline-icon" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg></i>
+</div>
+<!-- Sign Up Button - Replacing Wallet -->
+<!-- MUSIC TOGGLE ICON -->
+<button aria-label="Tools" class="dg-icon dgc-tools-trigger" id="calcToggle" onclick="openCustomerTools()" title="Tools" type="button"><i class="fas fa-toolbox"><svg aria-hidden="true" class="dgc-inline-icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18M10 13v3h4v-3"/></svg></i><span>Tools</span></button><div aria-label="Toggle music and effects" aria-pressed="false" class="dg-icon music-icon" id="musicToggle" role="button" tabindex="0" title="Toggle music and effects">
+<i class="fas fa-music"><svg aria-hidden="true" class="dgc-inline-icon" viewbox="0 0 24 24"><path d="M9 18V5l11-2v13M9 7l11-2"></path><ellipse cx="6" cy="18" rx="3" ry="2"></ellipse><ellipse cx="17" cy="16" rx="3" ry="2"></ellipse></svg></i>
+</div>
+<!-- Guest Tools Dropdown - Replacing Profile -->
+<div class="guest-tools" id="guestTools"><button type="button" class="tools-btn" id="toolsBtn" title="My Wishlist" aria-label="My Wishlist"><i class="fas fa-heart"><svg aria-hidden="true" class="dgc-inline-icon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.4 8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></svg></i></button><div id="toolsMenu" hidden></div></div><button aria-label="Open shopping basket" class="dg-icon dgc-cart-button" onclick="openBasket()" title="Shopping basket" type="button"><i class="fas fa-shopping-basket"><svg aria-hidden="true" class="dgc-inline-icon" viewbox="0 0 24 24"><path d="m3 9 2 11h14l2-11H3zm4 0 5-6 5 6m-8 4v4m3-4v4m3-4v4"></path></svg></i><span class="count" id="cartCount">0</span></button>
+<a class="dg-icon dgc-esports-link" href="https://dgcesportscommunity.officialportalstore.workers.dev/" target="_blank" rel="noopener noreferrer" title="eSports" aria-label="DGC eSports Community (opens in a new tab)"><i class="fas fa-trophy"><svg aria-hidden="true" class="dgc-inline-icon" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 14v5m-4 1h8"/></svg></i><span>eSports</span></a>
+</div>
+</div>
+</header>
+<div class="section" id="home">
+<!-- SLIDER - FIXED 200PX HEIGHT -->
+<div class="slider" id="mainSlider">
+<div class="slides" id="slides"></div>
+<div class="dots" id="dots"></div>
+</div><div class="dgc-feature-panel" id="featuredSection"><div class="miniheading"><h3>☆ Featured Products</h3></div><div class="dgc-feature-track" id="featured"></div></div>
+<section id="dgc-category-glass" aria-labelledby="dgc-category-heading">
+<h2 id="dgc-category-heading" class="gradient-text" style="color:var(--teal-deep);margin-bottom:24px;font-family:'Inter',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.5px;">All Games / Categories</h2>
+<div class="games-grid" id="gameGrid" aria-label="Product categories"></div><button type="button" class="secondary" style="margin-top:12px" onclick="openOriginalPricelist('brands')">View available brands</button>
+</section>
+<main class="wrap main dgc-shopping"><section class="departments section" hidden><button class="deptcard active" id="gamingDept" onclick="setCat('Gaming',true)"><img alt="Gaming collection" src="assets/df6b4ff488fa29d34f31893b.webp"/><span><b>Gaming &amp; Esports</b><small>MLBB, game top-ups and services</small><strong>Explore gaming →</strong></span></button><button class="deptcard" id="digitalDept" onclick="setCat('Digital',true)"><img alt="Spotify" onerror="fallback(this)" src="https://cdn.simpleicons.org/spotify/1ED760" style="padding:15px;object-fit:contain"/><span><b>Digital &amp; Subscriptions</b><small>Entertainment, productivity and more</small><strong>Explore digital →</strong></span></button></section><section class="shoppingGuide" hidden><span>01 <b>Choose a collection</b></span><span>02 <b>Choose a package</b></span><span>03 <b>Drag or tap to add</b></span><span>04 <b>Checkout</b></span></section>
+<dialog id="shop" class="panel shopPanel dgc-package-popup" aria-labelledby="shopTitle" hidden><div class="dgc-popup-head"><div><small class="dgc-popup-kicker">PRODUCT PACKAGES</small><h2 id="shopTitle">Choose your package</h2></div><button type="button" class="x" aria-label="Close packages" onclick="setCat('All')"><i class="fas fa-times" aria-hidden="true"></i></button></div><div class="dgc-popup-tools"><input id="search" type="search" placeholder="Search packages…" aria-label="Search packages" oninput="renderProducts()"><button type="button" class="dgc-popup-cart" onclick="openBasket()" aria-label="View shopping basket"><i class="fas fa-shopping-basket" aria-hidden="true"></i> <span id="popupCartCount">0</span></button></div><p id="packageHint" class="dgc-popup-hint"></p><div class="categorygrid" id="categories" hidden></div><div class="productgrid shopgrid" id="products"></div><p class="notice dgc-popup-notice"></p></dialog>
+
+</main></div>
+<!-- MODAL -->
+<div class="modal" id="dynamicModal">
+<div class="modal-box">
+<div class="modal-header">
+<h2 id="modalTitle"></h2>
+<span class="close" onclick="closeModal()"><i class="fas fa-times"></i></span>
+</div>
+<div class="games-grid" id="modalGrid"></div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="dgc-footer">
+<div class="footer-main">
+<div class="footer-brand">
+<img alt="DGC ESTORE Logo" class="glow-pulse" src="assets/e8ca67ceb9a0e972b8133c45.webp"/>
+<p>Trusted by gamers across the Philippines, DGC eStore offers gaming and digital products.</p>
+<div class="dgc-contact-strip"><a href="https://m.me/dgcestore" rel="noopener" target="_blank"><i class="fas fa-shopping-cart"></i> CHAT US TO ORDER <small>m.me/dgcestore</small></a></div>
+<div class="socials">
+<a class="shimmer" href="https://m.me/dgcestore" target="_blank" title="Messenger"><i class="fab fa-facebook-messenger"></i></a>
+<a class="shimmer" href="https://www.facebook.com/dgcestore/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a class="shimmer" href="https://www.messenger.com/channel/dgcestore" target="_blank" title="Channel"><i class="fas fa-bullhorn"></i></a>
+</div>
+<div class="payment-methods" id="paymentMethodsSection" style="display:none;">
+<h5 class="gold-3d">Payment Methods</h5>
+<div class="payment-logos">
+<div class="payment-btn shimmer" onclick="showQR('gcashqr.png')">
+<i class="fas fa-mobile-alt" style="color:var(--white);"></i> GCash
+      </div>
+<div class="payment-btn shimmer" onclick="showQR('mayaqr.png')">
+<i class="fas fa-wallet" style="color:var(--white);"></i> Maya
+      </div>
+</div>
+</div>
+</div>
+<div class="footer-features">
+<div class="feature-box"><i class="fas fa-bolt"></i><h4>Fast &amp; Easy</h4><p>Complete your purchase in seconds with our streamlined checkout.</p></div>
+<div class="feature-box"><i class="fas fa-truck-fast"></i><h4>Instant Delivery</h4><p>Eligible digital products can be delivered instantly after payment confirmation.</p></div>
+<button type="button" class="feature-box dgc-action-feature" onclick="openFooterPayments()"><i class="fas fa-wallet"></i><h4>Convenient Payments</h4><p>GCash &amp; Maya supported for seamless transactions.</p></button>
+<button type="button" class="feature-box dgc-action-feature" onclick="openSupport()"><i class="fas fa-headset"></i><h4>Customer Support</h4><p>Friendly and reliable support available 24/7.</p></button>
+<button type="button" class="feature-box dgc-action-feature" onclick="openPromos()"><i class="fas fa-tags"></i><h4>Exclusive Promos</h4><p>Special deals and discounts for members.</p></button><a class="feature-box dgc-action-feature" href="https://www.messenger.com/channel/dgcestore" target="_blank" rel="noopener"><i class="fas fa-satellite-dish"></i><h4>Join Our Channel</h4><p>JOIN OUR CHANNEL FOR CHEAPER PRICES</p><small>messenger.com/channel/dgcestore</small></a>
+</div>
+</div>
+
+<!-- NO 3D effects on footer bottom text -->
+<div class="footer-bottom">© 2026 DGC ESTORE. All Rights Reserved</div>
+<div style="text-align:center;padding:6px;font-size:12px"><a class="dgc-wallet-link" href="wallet.html">My Wallet / Sign in</a></div><a class="dgc-private-entry" href="authorized.html" title="Authorized Personnel Only" aria-label="Authorized Personnel Only"><i class="fas fa-user-lock" aria-hidden="true"></i><span aria-hidden="true" style="font-size:0">Authorized Personnel Only</span></a></footer>
+
+<dialog id="footerPaymentsDialog" class="dgc-footer-dialog"><div class="dialoghead"><h2>Convenient Payments</h2><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="footerPaymentOptions" class="dgc-payment-options"></div><section class="payment-qr-panel" id="footerQRPanel" hidden><h3><i class="fas fa-qrcode"></i> Scan payment QR</h3><p id="footerQRStatus" aria-live="polite"></p><img id="footerQRImage" alt="Payment QR" hidden><p id="footerQRWarning" class="qr-sample-notice" hidden>DEMO ONLY — NOT FOR PAYMENT. Do not send money using this sample.</p><a class="gold" id="footerQRDownload" download hidden>Download QR PNG</a><p class="notice">Confirm the recipient and final total with DGC eStore before paying.</p></section></dialog>
+<dialog id="supportDialog" class="dgc-footer-dialog"><div class="dialoghead"><h2>Customer Service Request</h2><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><form id="supportForm" onsubmit="event.preventDefault();copySupportRequest()"><label class="field">Customer name / IGN<input name="customer" required maxlength="100" autocomplete="name"></label><label class="field">Issue type<select name="issue" required><option value="">Choose an issue</option><option>Payment concern</option><option>Order status / delivery</option><option>Incorrect or missing top-up</option><option>Subscription concern</option><option>Refund request</option><option>Account / service issue</option><option>Other inquiry</option></select></label><label class="field">Order reference (optional)<input name="reference" maxlength="100" placeholder="DGC order number"></label><label class="field">Describe your concern<textarea name="details" required maxlength="1800" rows="4" placeholder="Describe what happened. Do not include passwords or OTPs."></textarea></label><pre class="order-preview" id="supportPreview" hidden></pre><div class="export"><button class="gold" type="submit"><i class="fas fa-copy"></i> Copy Request</button><button class="primary" type="button" onclick="sendSupportRequest()"><i class="fab fa-facebook-messenger"></i> Send via Messenger</button></div><p class="notice">Copy your request, then paste and send it in Messenger. Never include your password, OTP or full payment credentials.</p></form></dialog>
+<dialog id="promosDialog" class="dgc-footer-dialog"><div class="dialoghead"><h2>Exclusive Promos</h2><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="promoCards" class="dgc-promo-cards"></div><a class="primary full" style="display:block;text-align:center;margin-top:12px" href="https://www.messenger.com/channel/dgcestore" target="_blank" rel="noopener">Join our channel for cheaper prices →</a></dialog>
+<div class="qr-modal" id="qrModal" onclick="this.style.display='none'">
+<div class="qr-box" onclick="event.stopPropagation()">
+<img alt="QR Code" id="qrImage"/>
+<h4 class="gold-3d">Scan to Pay</h4>
+</div>
+</div>
+<div class="basketDock" id="dock"><div class="dockintro"><span class="dockKicker">YOUR DGC ESTORE ORDER BASKET <a class="dgc-dock-messenger" href="https://m.me/dgcestore" target="_blank" rel="noopener" title="Open DGC Messenger" aria-label="Open DGC Messenger"><i class="fab fa-facebook-messenger"></i></a></span><b id="dockCount">0 items</b><small>Drop products here to add them.</small><button class="docklink" onclick="openBasket()">View basket &amp; edit quantities →</button></div><div aria-label="Open shopping basket or drop a product" class="basketDrop" id="basketDrop" onclick="openBasket()" ondragleave="this.classList.remove('dragover')" ondragover="event.preventDefault();this.classList.add('dragover')" ondrop="dropProduct(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBasket()}" role="button" tabindex="0"></div><div class="docktotal"><small>Known subtotal</small><strong id="dockTotal">₱0.00</strong><div class="dockactions"><button class="secondary" onclick="exportText()">Copy Text</button><button class="secondary" onclick="copyPNG()">Copy PNG</button><button class="secondary" onclick="downloadPNG()">Download PNG</button></div><button class="primary full pill" onclick="openCheckout()">Checkout →</button></div></div><dialog id="basketDialog"><div class="dialoghead"><h2>Your DGC eStore Order Basket</h2><button class="x" onclick="this.closest('dialog').close()">×</button></div><div class="recent-row"><button class="secondary" onclick="this.closest('dialog').close();showHistory()" type="button"><i class="fas fa-history"></i> Recent orders</button></div><div class="summary"><div class="miniheading"><h3>Order Summary</h3><button class="linkbtn" onclick="clearCart()">Clear cart</button></div><div class="dgc-bulkbar" id="bulkBar" hidden><label class="dgc-select-all"><input type="checkbox" id="cartSelectAll" onchange="selectAllCart(this.checked)"><span>Select all</span></label><span id="cartSelectedCount" aria-live="polite">0 selected</span><button type="button" class="secondary dgc-remove-selected" id="removeSelected" onclick="removeSelectedCart()" disabled><i class="fas fa-trash-alt" aria-hidden="true"></i> Remove selected</button></div><div id="cartList"></div><div class="totalline"><span>Known subtotal</span><strong id="cartTotal"></strong></div><p class="quote" id="quoteNotice"></p><div class="export"><button class="secondary" data-icon="copy" onclick="exportText()">Copy Text</button><button class="secondary" data-icon="image" onclick="copyPNG()">Copy PNG</button><button class="gold" data-icon="download" onclick="downloadPNG()">Download PNG</button></div><button class="primary full" onclick="openCheckout()">Proceed to Checkout →</button></div></dialog><dialog id="checkoutDialog"><div class="dialoghead"><h2>Checkout</h2><button class="x" onclick="this.closest('dialog').close()">×</button></div><form id="checkoutForm" onsubmit="event.preventDefault();refreshLiveOrder();"><div class="recent-row"><small>Details are saved on this browser, including unfinished checkout. Do not use on a shared device without clearing.</small><button class="secondary" onclick="clearRecentDetails()" type="button">Clear saved details</button></div><div id="targetFields"></div><div class="twocol"><label class="field" id="customerNameField">Customer name<input autocomplete="name" maxlength="100" name="name"/></label><label class="field">Preferred payment<select name="payment" required=""><option value="">Select payment method</option><option>GCash</option><option>Maya</option><option>GoTyme</option><option>BPI</option><option>MariBank</option><option>ShopeePay</option><option>PayPal</option><option>Other</option></select></label></div><section aria-live="polite" class="payment-qr-panel" id="checkoutPaymentQR"><h3><i class="fas fa-qrcode"></i> Scan payment QR</h3><p id="qrPaymentStatus">Choose a payment method to view its QR code.</p><img alt="Payment QR code" hidden="" id="checkoutQRImage"/><p class="qr-sample-notice" id="qrSampleNotice" hidden>Sample only — this is not a payment QR. Do not send money using this image.</p><a class="gold" download="" hidden="" id="checkoutQRDownload">Download QR PNG</a><p class="notice">Confirm the final amount and recipient with DGC eStore before paying. Never send an OTP or password.</p><a href="https://m.me/dgcestore" rel="noopener" target="_blank">Request official payment details ↗</a></section><p class="notice">Review the total and send your order request to Messenger. Do not send passwords or OTPs.</p><section class="dgc-live-order" aria-label="Automatic order preview"><h3>Order Checkout</h3><p id="liveOrderStatus" aria-live="polite">Complete your details to prepare your order.</p><div class="dgc-cloud-row"><button class="primary" type="button" id="dgcSubmitRequest">Submit order request</button><a class="dgc-wallet-link" href="wallet.html">Optional wallet sign-in</a><span class="dgc-cloud-status" id="dgcCloudStatus" role="status">Your local order draft remains on this device. Submit only when ready.</span></div><pre class="order-preview" id="liveOrderPreview" hidden></pre></section><div class="export dgc-checkout-actions"><button type="button" class="secondary" onclick="checkoutAction('text')"><i class="fas fa-copy"></i> Copy Order Checkout</button><button type="button" class="secondary" onclick="checkoutAction('copy')"><i class="fas fa-image"></i> Copy PNG</button><button type="button" class="gold" onclick="checkoutAction('download')"><i class="fas fa-download"></i> Download PNG</button></div><button type="button" class="primary full" onclick="checkoutAction('messenger')"><i class="fab fa-facebook-messenger"></i> Open DGC Messenger →</button><p class="notice">Send the copied text or attach your PNG manually in Messenger.</p></form></dialog><dialog id="orderDialog"><div class="dialoghead"><h2>Order Request Ready</h2><button class="x" onclick="this.closest('dialog').close()">×</button></div><div class="order-preview" id="orderPreview"></div><div class="export"><button class="secondary" data-icon="copy" onclick="exportText(true)">Copy Order Checkout</button><button class="secondary" data-icon="image" onclick="copyPNG(true)">Copy PNG</button><button class="gold" data-icon="download" onclick="downloadPNG(true)">Download PNG</button></div><a class="primary full" href="https://m.me/dgcestore" rel="noopener" style="display:block;text-align:center" target="_blank">Open DGC Messenger →</a><p class="notice">Opening Messenger does not send the order. Paste the text or attach the PNG manually.</p></dialog><dialog id="wishDialog"><div class="dialoghead"><h2>My Wishlist</h2><button class="x" onclick="this.closest('dialog').close()">×</button></div><div class="productgrid" id="wishGrid"></div></dialog><dialog id="historyDialog"><div class="dialoghead"><h2>My Order Drafts</h2><button class="x" onclick="this.closest('dialog').close()">×</button></div><p class="notice">Drafts are stored on this browser only. They are not confirmed orders.</p><div id="historyList"></div></dialog><dialog id="calcDialog"><div class="dialoghead"><h2><i class="fas fa-calculator"></i> MLBB Calculators</h2><button aria-label="Close calculators" class="x" onclick="this.closest('dialog').close()">×</button></div><div class="calc-content"><label class="field">Choose a calculator<select id="calcType" onchange="renderCalculator()"><option value="legend">Legend Skin · Magic Wheel</option><option value="collector">Collector Skin · Exquisite Collection</option><option value="draw">Event / Draw Skin</option><option value="winrate">Win Rate</option><option value="pilot">Pilot Service Cost</option><option value="rank">Rank / Stars Target</option><option value="wdp">Weekly Diamond Pass</option><option value="budget">Diamond Budget / Peso</option><option value="zodiac">Zodiac / Progress Target</option></select></label><p class="notice" id="calcNote"></p><form id="calcForm" onsubmit="event.preventDefault();calculateMLBB()"><div class="twocol" id="calcFields"></div><button class="primary full" type="submit">Calculate</button></form><div aria-live="polite" class="calc-result" id="calcResult">Enter your values to calculate.</div><section id="calcRecommendations" class="dgc-calc-recommendations" aria-live="polite"></section><div class="export calc-export"><button class="secondary" onclick="copyCalculation()" type="button"><i class="fas fa-copy"></i> Copy Result</button><button class="secondary" onclick="copyCalcPNG()" type="button"><i class="fas fa-image"></i> Copy PNG</button><button class="gold" onclick="downloadCalcPNG()" type="button"><i class="fas fa-download"></i> Download PNG</button></div><div class="recent-row"><small>Calculator inputs are saved on this browser.</small><button class="secondary" onclick="resetCalculation()" type="button">Reset calculator</button></div><p class="notice">Estimates only. Check the current in-game event rules and DGC rates. No skin, win, rank or draw outcome is guaranteed.</p></div></dialog><div class="toast" id="toast" role="status"></div><script src="js/store-1.js"></script>
+<dialog id="dgcOriginalPoster"><div class="dialoghead"><h2 id="dgcPosterTitle">Original pricelist</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><div style="padding:12px"><img id="dgcPosterImage" alt="Original DGC eStore pricelist" style="width:100%;height:auto;display:block;border-radius:8px"><a id="dgcPosterDownload" class="gold" style="display:inline-block;margin-top:10px" download>Download poster</a></div></dialog><script src="js/catalog.js"></script><script src="js/store-2.js"></script><script src="js/receipt.js"></script><script src="js/store-3.js"></script><script src="js/store-4.js"></script><script src="js/store-5.js"></script><span class="dgc-property" aria-hidden="true">DGC eStore Property</span><script src="js/secure-bridge.js"></script><dialog id="dgcToolsHub" aria-labelledby="dgcToolsTitle"><header class="dgc-tools-head"><div><small>STYLE YOUR GAME · CUSTOMER CENTER</small><h2 id="dgcToolsTitle">Customer Tools</h2><p>Calculators, picture guides, skins and events.</p></div><button class="x" type="button" aria-label="Close tools" onclick="this.closest('dialog').close()">×</button></header><div id="dgcToolsContent"></div></dialog><script src="js/customer-tools.js"></script></body>
+</html>
