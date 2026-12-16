@@ -1,1 +1,0 @@
-Apply to the Unified 2027 Calendar website. Merge the public folder into your existing public folder and replace matching files. Header: logo left, month/year right, PROMO & EVENT CALENDAR directly underneath on right. Square PNG exports retain calendar grid only. No changes to event data or other website features.
